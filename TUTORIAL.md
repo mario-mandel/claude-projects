@@ -7,7 +7,7 @@ This document is both the guide and the artifact. As we work through each concep
 ## Progress
 
 - [x] 0. Setup — confirmed GitHub connection works (`hello.md`)
-- [ ] 1. How Claude reads a codebase
+- [x] 1. How Claude reads a codebase
 - [ ] 2. Creating and editing files
 - [ ] 3. Git branching and commits
 - [ ] 4. Pull requests via GitHub MCP
@@ -48,7 +48,41 @@ Watch which tools Claude uses in response. That's chapter 1 in action.
 
 ## Chapter 2: Creating and Editing Files
 
-*Coming soon — we'll cover this next.*
+### The core idea
+
+Claude has two tools for putting content into files:
+
+| Tool | When to use it |
+|------|---------------|
+| `Write` | Creating a new file, or completely replacing an existing one |
+| `Edit` | Making a targeted change to part of an existing file |
+
+`Edit` is preferred for modifications because it only sends the diff — Claude finds the exact text to replace and swaps it out. This is safer and more reviewable than rewriting an entire file.
+
+### What good file hygiene looks like
+
+- Claude should always `Read` a file before editing it — never edit blind
+- Small, focused edits are better than large rewrites
+- New files should only be created when truly necessary
+
+### The git side of things
+
+Every meaningful file change should be:
+1. **Staged** — `git add <file>`
+2. **Committed** — with a clear message describing *why*, not just *what*
+3. **Pushed** — to the remote branch
+
+You've already seen this in action. The commit message for this very update will follow that pattern.
+
+### Try it yourself
+
+Ask Claude to:
+> "Add a line to hello.md that says today's date."
+> "Create a new file called notes.md with some placeholder content."
+
+Watch whether Claude uses `Write` or `Edit`, and why.
+
+---
 
 ---
 
